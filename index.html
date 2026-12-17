@@ -7,8 +7,8 @@
 <title>归潮</title>
 <meta name="description" content="海湾地震，航道灯全灭了。你守着灯塔，妹妹在渡船上。沿着潮水退去的石阶，去读一座沉城留下的字。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%2309101c'/%3E%3Cpath d='M4 17l5 8h18l5-8M8 14h18m-9 0V4l9 6-9 1' fill='none' stroke='%23edc27f' stroke-width='2.4'/%3E%3C/svg%3E">
-<link rel="preload" href="tide.css" as="style">
-<link rel="preload" href="tide.js" as="script">
+<link rel="preload" href="tide.css?g=b954bb9c8de8" as="style">
+<link rel="preload" href="tide.js?g=a836395ed8fb" as="script">
 <style>
 html,body{margin:0;background:#080e16;color:#ffe3ad}
 #firstTide{position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 48%,#142433,#080e16 67%);color:#e7b976;text-align:center;font:16px/1.7 "Songti SC",SimSun,serif}
@@ -70,10 +70,10 @@ html,body{margin:0;background:#080e16;color:#ffe3ad}
  };
  notice.querySelector('button').onclick=()=>location.reload();
  const style=document.createElement('link');
- style.rel='stylesheet';style.href='tide.css';style.onerror=retry;
+ style.rel='stylesheet';style.href='tide.css?g=b954bb9c8de8';style.onerror=retry;
  style.onload=()=>{
   const game=document.createElement('script');
-  game.src='tide.js';game.onerror=retry;
+  game.src='tide.js?g=a836395ed8fb';game.onerror=retry;
   game.onload=()=>document.getElementById('dawn')?hold.remove():retry();
   document.head.append(game);
  };
