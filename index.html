@@ -7,7 +7,7 @@
 <title>归潮</title>
 <meta name="description" content="海湾地震，航道灯全灭了。你守着灯塔，妹妹在渡船上。沿着潮水退去的石阶，去读一座沉城留下的字。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%2309101c'/%3E%3Cpath d='M4 17l5 8h18l5-8M8 14h18m-9 0V4l9 6-9 1' fill='none' stroke='%23edc27f' stroke-width='2.4'/%3E%3C/svg%3E">
-<link rel="preload" href="tide.css?g=cc971d4045ef" as="style">
+<link rel="preload" href="tide.css?g=92aca653c264" as="style">
 <style>
 html,body{margin:0;background:#080e16;color:#ffe3ad}
 #firstTide{position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 48%,#142433,#080e16 67%);color:#e7b976;text-align:center;font:16px/1.7 "Songti SC",SimSun,serif}
@@ -26,7 +26,7 @@ html,body{margin:0;background:#080e16;color:#ffe3ad}
 @keyframes shoreLit{0%,16%,28%,90%,100%{opacity:.45}5%,23%{opacity:1}}
 @keyframes shoreIn{0%{opacity:0}to{opacity:1}}
 </style>
-<style id="tideBoot">#tideLoad{position:fixed;inset:0;margin:auto;width:min(440px,92vw);height:max-content;max-width:none;color:#f1dbb3;border:1px solid #af8c5561;outline:1px solid #080f17;outline-offset:4px;border-radius:2px;padding:0;background:linear-gradient(180deg,#0e242b,#08141f 38%);box-shadow:0 25px 64px #0008;font:17px/1.5 "Songti SC",SimSun,serif;z-index:9999}#tideLoad::backdrop{background:#040d17aa}#tideLoad .waitInner{padding:20px}#tideLoad svg{display:block;width:100%;max-height:27vh}#tideLoad .waitLine{height:3px;background:#b5996b43;margin-bottom:18px}#tideLoad .waitLine i{display:block;width:var(--load);height:100%;background:#e5c283}#tideLoad .waitInfo{display:flex;justify-content:space-between}#tideLoad b{font:23px Georgia,serif;color:#ffdb92}#tideLoad .waitActions{display:flex;gap:7px;justify-content:flex-end;margin-top:14px}#tideLoad button{min-height:40px;color:inherit;border:1px solid #d0b38673;background:#0d1c21;padding:6px 12px;font:inherit}</style></head>
+<style id="tideBoot">#tideLoad{position:fixed;inset:0;margin:0;width:100vw;height:100vh;height:100dvh;max-height:none;max-width:none;display:grid;place-content:center;justify-items:center;box-sizing:border-box;color:#e7b976;border:0;outline:0;border-radius:0;padding:0;background:radial-gradient(ellipse at 50% 48%,#142433,#080e16 67%);box-shadow:none;font:16px/1.7 "Songti SC",SimSun,serif;overflow:auto;z-index:99999}#tideLoad::backdrop{background:transparent;backdrop-filter:none}#tideLoad .waitInner{width:min(440px,92vw);box-sizing:border-box;padding:clamp(14px,4.5vw,27px);text-align:center}#tideLoad .waitHorizon svg{display:block;width:clamp(204px,39vmin,334px);height:auto;max-height:27vh;margin:0 auto 4px}#tideLoad .waitLine{height:3px;width:min(320px,78vw);background:#b5996b43;margin:0 auto 12px}#tideLoad .waitLine i{display:block;width:var(--load);height:100%;background:#e5c283}#tideLoad .waitInfo{display:flex;justify-content:center;align-items:baseline;gap:24px}#tideLoad b{font:normal 23px Georgia,serif;color:#ffdb92}#tideLoad .waitSize{font:14px/1.4 Georgia,serif;color:#c1bdac;margin-top:4px}#tideLoad .waitActions{display:flex;justify-content:center;gap:8px;margin-top:14px}#tideLoad button{min-height:41px;color:inherit;border:1px solid #d0b38673;background:transparent;padding:6px 20px;font:inherit;letter-spacing:.1em}#tideLoad button:first-child{margin:0}</style><style id="tideBoatMotion">#tideLoad .waitHorizon svg{display:block;width:min(100%,334px);height:auto;max-height:27vh;margin:0 auto 4px}@media(prefers-reduced-motion:no-preference){#tideLoad .waitHorizon svg{animation:shoreIn .35s .14s both}#tideLoad .hulk{transform-origin:162px 98px;animation:shoreHulk 3.8s ease-in-out infinite alternate}#tideLoad .wash{animation:shoreWash 2.9s ease-in-out infinite alternate}#tideLoad .lit{animation:shoreLit 3.3s infinite}}</style></head>
 <body>
 <div id="firstTide" role="status">
 <svg viewBox="0 0 324 164" fill="none" stroke="currentColor" stroke-width="1.2" role="img" aria-label="正在载入《归潮》">
@@ -63,23 +63,26 @@ html,body{margin:0;background:#080e16;color:#ffe3ad}
 <div id="toast" role="status"></div>
 <script>
 (()=>{
- const hold=document.getElementById('firstTide'),notice=hold.querySelector('div[hidden]');
+ const hold=document.getElementById('firstTide'),notice=hold.querySelector('div[hidden]');window.guichaoLoaderSvg=hold.querySelector('svg').outerHTML;window.tideStyleReady=false;
  const retry=()=>{
   notice.querySelector('strong').textContent=location.protocol==='file:'?'文件没读全。请解压整个游戏文件夹，再打开里面的 index.html。':'游戏没能载入，请检查网络后重试。';
   notice.hidden=false;
  };
  notice.querySelector('button').onclick=()=>location.reload();
  const style=document.createElement('link');
- style.rel='stylesheet';style.href='tide.css?g=cc971d4045ef';style.onerror=retry; document.head.append(style);
- const game=document.createElement("script"),source="tide.js?g=b9f0c4f7aeac";
+ style.rel='stylesheet';style.href='tide.css?g=92aca653c264';style.onerror=retry; style.addEventListener("load",()=>window.tideStyleReady=true,{once:true});
+ if(location.protocol!=="file:"){const brush=document.createElement("link");brush.rel="preload";brush.as="font";brush.type="font/woff2";brush.href="f/BayBrush.woff2";brush.crossOrigin="anonymous";document.head.append(brush)}
+ document.head.append(style);
+ const game=document.createElement("script"),source="tide.js?g=bd0f6ac29027";
  game.onerror=retry;
- game.onload=()=>document.getElementById("dawn")?hold.remove():retry();
+ game.onload=()=>document.getElementById("dawn")?revealHome():retry();
+ const size=869357,expected="bd0f6ac2902744b21be9faafddafa9e4a4324b5bf0a17301ec08806814b85041",rail=hold.querySelector(".coreTrack i"),count=hold.querySelector("#coreCount"),state=hold.querySelector("#coreState");
  if(location.protocol==="file:"||!crypto.subtle){game.src=source;document.head.append(game);return}
- const size=869908,expected="b9f0c4f7aeac02c91430e064b3064981f5a8d19bedfe39f38b5595a03ffc3f4c",rail=hold.querySelector(".coreTrack i"),count=hold.querySelector("#coreCount"),state=hold.querySelector("#coreState");
  let busy=false;
  function paint(n){let pc=Math.min(99,Math.floor(n*100/size));rail.style.width=pc+"%";rail.parentElement.setAttribute("aria-valuenow",pc);count.textContent=pc+"% · "+(n/1e6).toFixed(1)+" / "+(size/1e6).toFixed(1)+" MB"}
+ async function revealHome(){state.textContent="正在准备首页字样";try{if(!window.tideStyleReady)await new Promise((resolve,reject)=>{let t=setTimeout(()=>reject(Error("style")),30000);style.addEventListener("load",()=>{clearTimeout(t);window.tideStyleReady=true;resolve()},{once:true});style.addEventListener("error",()=>{clearTimeout(t);reject(Error("style"))},{once:true})});let title=document.querySelector(".titlemenu h1");if(!title)throw Error("title");let faceTimer,faces=await Promise.race([document.fonts.load(getComputedStyle(title).font,title.textContent),new Promise((_,reject)=>faceTimer=setTimeout(()=>reject(Error("font")),30000))]);clearTimeout(faceTimer);if(!faces.some(f=>f.family==="BayBrush"&&f.status==="loaded"))throw Error("font");hold.remove()}catch(e){notice.querySelector("strong").textContent="首页标题字样尚未载入，请检查网络后重试。";let b=notice.querySelector("button");b.textContent="重试";b.onclick=()=>{notice.hidden=true;revealHome()};notice.hidden=false}}
  async function valid(data){if(data.byteLength!==size)return false;let d=await crypto.subtle.digest("SHA-256",data);return Array.from(new Uint8Array(d),v=>v.toString(16).padStart(2,"0")).join("")===expected}
- function execute(data){paint(size);rail.style.width="100%";rail.parentElement.setAttribute("aria-valuenow","100");state.textContent="资料已载入";let blob=URL.createObjectURL(new Blob([data],{type:"text/javascript"}));game.onload=()=>{URL.revokeObjectURL(blob);document.getElementById("dawn")?hold.remove():retry()};game.onerror=()=>{URL.revokeObjectURL(blob);retry()};game.src=blob;document.head.append(game)}
+ function execute(data){paint(size);rail.style.width="100%";rail.parentElement.setAttribute("aria-valuenow","100");state.textContent="资料已载入";let blob=URL.createObjectURL(new Blob([data],{type:"text/javascript"}));game.onload=()=>{URL.revokeObjectURL(blob);document.getElementById("dawn")?revealHome():retry()};game.onerror=()=>{URL.revokeObjectURL(blob);retry()};game.src=blob;document.head.append(game)}
  async function loadCore(){if(busy)return;busy=true;notice.hidden=true;state.textContent="正在载入游戏资料";let ctl=new AbortController(),timer;function reset(){clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),30000)}try{reset();let key=new URL(source,location.href),cache=null;try{cache=await caches.open("guichao-core-"+expected.slice(0,12));let old=await cache.match(key);if(old){let data=await old.arrayBuffer();if(await valid(data)){clearTimeout(timer);execute(data);return}await cache.delete(key)}}catch{}let res=await fetch(source,{cache:"default",credentials:"same-origin",signal:ctl.signal,priority:"high"});if(!res.ok)throw Error("HTTP "+res.status);if(!res.body)throw Error("stream");let reader=res.body.getReader(),parts=[],n=0;for(;;){reset();let r=await reader.read();if(r.done)break;parts.push(r.value);n+=r.value.byteLength;paint(n)}clearTimeout(timer);let data=await new Blob(parts,{type:"text/javascript"}).arrayBuffer();if(!await valid(data))throw Error("integrity");if(cache)await cache.put(key,new Response(data,{headers:{"Content-Type":"text/javascript"}})).catch(()=>{});execute(data)}catch(e){clearTimeout(timer);retry()}finally{busy=false}}
  notice.querySelector("button").onclick=loadCore;
  loadCore();
