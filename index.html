@@ -8,14 +8,13 @@
 <meta name="description" content="海湾地震，航道灯全灭了。你守着灯塔，妹妹在渡船上。沿着潮水退去的石阶，去读一座沉城留下的字。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%2309101c'/%3E%3Cpath d='M4 17l5 8h18l5-8M8 14h18m-9 0V4l9 6-9 1' fill='none' stroke='%23edc27f' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preload" href="tide.css?g=cc971d4045ef" as="style">
-<link rel="preload" href="tide.js?g=e4e226f7bb2a" as="script">
 <style>
 html,body{margin:0;background:#080e16;color:#ffe3ad}
 #firstTide{position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;background:radial-gradient(ellipse at 50% 48%,#142433,#080e16 67%);color:#e7b976;text-align:center;font:16px/1.7 "Songti SC",SimSun,serif}
 #firstTide svg{display:block;width:clamp(204px,39vmin,334px);height:auto;margin:0 auto}
 #firstTide button{appearance:none;font:inherit;background:none;border:1px solid #927653;cursor:pointer;color:#ffe3ad;padding:.4em 1.2em}
 #firstTide strong{font-weight:normal;display:block;margin:0 1em .7em}
-#firstTide [hidden]{display:none}
+#firstTide [hidden]{display:none}#firstTide .coreLoad{width:min(320px,78vw);margin:17px auto 0;font:12px/1.5 Georgia,"Songti SC",serif;letter-spacing:.05em;color:#c9b88e}#firstTide .coreTrack{height:2px;background:#846e4d44;margin:7px 0 5px}#firstTide .coreTrack i{display:block;width:0;height:100%;background:#e8bd76;transition:width .12s linear}#firstTide .coreReadout{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}#firstTide .coreReadout b{font:inherit;font-weight:normal}
 @media(prefers-reduced-motion:no-preference){
  #firstTide svg{animation:shoreIn .35s .14s both}
  #firstTide .hulk{transform-origin:162px 98px;animation:shoreHulk 3.8s ease-in-out infinite alternate}
@@ -48,6 +47,7 @@ html,body{margin:0;background:#080e16;color:#ffe3ad}
 <path d="M105 102h45m-12 8h57m-10-8h31m-64 17h12m9 0h11m-23 9h12" stroke="#f7c585" class="lit"/>
 </g>
 </svg>
+<div class="coreLoad" aria-live="polite"><span id="coreState">正在载入游戏资料</span><div class="coreTrack" role="progressbar" aria-label="游戏资料" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="coreReadout"><span>已接收</span><b id="coreCount">0% · 0 / 0.9 MB</b></div></div>
 <div hidden><strong></strong><button type="button">重新载入</button></div>
 <noscript>请在浏览器中启用 JavaScript。</noscript>
 </div>
@@ -63,7 +63,7 @@ html,body{margin:0;background:#080e16;color:#ffe3ad}
 <div id="toast" role="status"></div>
 <script>
 (()=>{
- const hold=document.getElementById('firstTide'),notice=hold.querySelector('div');
+ const hold=document.getElementById('firstTide'),notice=hold.querySelector('div[hidden]');
  const retry=()=>{
   notice.querySelector('strong').textContent=location.protocol==='file:'?'文件没读全。请解压整个游戏文件夹，再打开里面的 index.html。':'游戏没能载入，请检查网络后重试。';
   notice.hidden=false;
@@ -71,10 +71,16 @@ html,body{margin:0;background:#080e16;color:#ffe3ad}
  notice.querySelector('button').onclick=()=>location.reload();
  const style=document.createElement('link');
  style.rel='stylesheet';style.href='tide.css?g=cc971d4045ef';style.onerror=retry; document.head.append(style);
- const game=document.createElement('script');
-  game.src='tide.js?g=e4e226f7bb2a';game.onerror=retry;
-  game.onload=()=>document.getElementById('dawn')?hold.remove():retry();
-  document.head.append(game);
+ const game=document.createElement("script"),source="tide.js?g=e4e226f7bb2a";
+ game.onerror=retry;
+ game.onload=()=>document.getElementById("dawn")?hold.remove():retry();
+ if(location.protocol==="file:"||!crypto.subtle){game.src=source;document.head.append(game);return}
+ const size=869478,expected="e4e226f7bb2ae48063268c0eceddf8508d84773b32cfc1a13a4e52dbe8a6db41",rail=hold.querySelector(".coreTrack i"),count=hold.querySelector("#coreCount"),state=hold.querySelector("#coreState");
+ let busy=false;
+ function paint(n){let pc=Math.min(99,Math.floor(n*100/size));rail.style.width=pc+"%";rail.parentElement.setAttribute("aria-valuenow",pc);count.textContent=pc+"% · "+(n/1e6).toFixed(1)+" / "+(size/1e6).toFixed(1)+" MB"}
+ async function loadCore(){if(busy)return;busy=true;notice.hidden=true;state.textContent="正在载入游戏资料";let ctl=new AbortController(),timer;function reset(){clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),30000)}try{reset();let res=await fetch(source,{cache:"default",credentials:"same-origin",signal:ctl.signal,priority:"high"});if(!res.ok)throw Error("HTTP "+res.status);if(!res.body)throw Error("stream");let reader=res.body.getReader(),parts=[],n=0;for(;;){reset();let r=await reader.read();if(r.done)break;parts.push(r.value);n+=r.value.byteLength;paint(n)}clearTimeout(timer);let data=await new Blob(parts,{type:"text/javascript"}).arrayBuffer();if(data.byteLength!==size)throw Error("length");let digest=await crypto.subtle.digest("SHA-256",data),got=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");if(got!==expected)throw Error("integrity");paint(size);rail.style.width="100%";rail.parentElement.setAttribute("aria-valuenow","100");state.textContent="资料已载入";let blob=URL.createObjectURL(new Blob([data],{type:"text/javascript"}));game.onload=()=>{URL.revokeObjectURL(blob);document.getElementById("dawn")?hold.remove():retry()};game.onerror=()=>{URL.revokeObjectURL(blob);retry()};game.src=blob;document.head.append(game)}catch(e){clearTimeout(timer);retry()}finally{busy=false}}
+ notice.querySelector("button").onclick=loadCore;
+ loadCore();
 })();
 </script>
 </body>
