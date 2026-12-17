@@ -27,7 +27,7 @@ html,body{margin:0;background:#080e16;color:#ffe3ad}
 @keyframes shoreLit{0%,16%,28%,90%,100%{opacity:.45}5%,23%{opacity:1}}
 @keyframes shoreIn{0%{opacity:0}to{opacity:1}}
 </style>
-</head>
+<style id="tideBoot">#tideLoad{position:fixed;inset:0;margin:auto;width:min(440px,92vw);height:max-content;max-width:none;color:#f1dbb3;border:1px solid #af8c5561;outline:1px solid #080f17;outline-offset:4px;border-radius:2px;padding:0;background:linear-gradient(180deg,#0e242b,#08141f 38%);box-shadow:0 25px 64px #0008;font:17px/1.5 "Songti SC",SimSun,serif;z-index:9999}#tideLoad::backdrop{background:#040d17aa}#tideLoad .waitInner{padding:20px}#tideLoad svg{display:block;width:100%;max-height:27vh}#tideLoad .waitLine{height:3px;background:#b5996b43;margin-bottom:18px}#tideLoad .waitLine i{display:block;width:var(--load);height:100%;background:#e5c283}#tideLoad .waitInfo{display:flex;justify-content:space-between}#tideLoad b{font:23px Georgia,serif;color:#ffdb92}#tideLoad .waitActions{display:flex;gap:7px;justify-content:flex-end;margin-top:14px}#tideLoad button{min-height:40px;color:inherit;border:1px solid #d0b38673;background:#0d1c21;padding:6px 12px;font:inherit}</style></head>
 <body>
 <div id="firstTide" role="status">
 <svg viewBox="0 0 324 164" fill="none" stroke="currentColor" stroke-width="1.2" role="img" aria-label="正在载入《归潮》">
@@ -70,14 +70,11 @@ html,body{margin:0;background:#080e16;color:#ffe3ad}
  };
  notice.querySelector('button').onclick=()=>location.reload();
  const style=document.createElement('link');
- style.rel='stylesheet';style.href='tide.css?g=cc971d4045ef';style.onerror=retry;
- style.onload=()=>{
-  const game=document.createElement('script');
+ style.rel='stylesheet';style.href='tide.css?g=cc971d4045ef';style.onerror=retry; document.head.append(style);
+ const game=document.createElement('script');
   game.src='tide.js?g=e4e226f7bb2a';game.onerror=retry;
   game.onload=()=>document.getElementById('dawn')?hold.remove():retry();
   document.head.append(game);
- };
- document.head.append(style);
 })();
 </script>
 </body>
